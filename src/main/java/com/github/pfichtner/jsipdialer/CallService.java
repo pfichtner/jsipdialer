@@ -2,6 +2,7 @@ package com.github.pfichtner.jsipdialer;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.Vector;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -194,7 +195,8 @@ public class CallService {
 			}
 
 			@Override
-			public void onCallRedirected(Call call, String reason, java.util.Vector contactList, SipMessage resp) {
+			public void onCallRedirected(Call call, String reason, @SuppressWarnings("rawtypes") Vector contactList,
+					SipMessage resp) {
 				System.err.println("CALL: onCallRedirected: " + reason);
 				System.err.flush();
 				remoteResponded = true;
